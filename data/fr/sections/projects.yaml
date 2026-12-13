@@ -85,10 +85,10 @@ projects:
 - name: GGestin.com
   logo: /images/sections/projects/favicon.png
   role: Propriétaire/Développeur
-  timeline: "Juin 2022 - Present"
+  timeline: "Juin 2022 - Présent"
   url: "https://ggestin.com/?ref=recursive"
-  summary: Développement et mise à jour de ce Portfolio en utilisant HUGO.
-  tags: ["Hobby", "Web"]
+  summary: Ce portfolio, refait en 2026 avec un thème Hugo maison (sans framework ni cookies de tracking) et auto-hébergé sur mon VPS avec Coolify.
+  tags: ["Hobby", "Web", "Hugo", "Docker"]
 
 - name: C Threads
   logo: /images/sections/projects/gitlab.png

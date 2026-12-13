@@ -1,0 +1,22 @@
+{{- $data := index hugo.Data site.Language.Lang -}}
+{{- $ci := $data.author.contactInfo -}}
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="contact card reveal">
+      <div>
+        <h2>{{ i18n "lets_talk" }}</h2>
+        <p class="muted">{{ i18n "contact_text" }}</p>
+      </div>
+      <div class="contact__actions">
+        {{ with $ci.email }}<a class="btn btn--primary" href="mailto:{{ . }}">{{ partial "icon.html" "envelope" }} {{ . }}</a>{{ end }}
+        {{ with $ci.linkedin }}<a class="btn btn--ghost" href="https://www.linkedin.com/in/{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "linkedin" }} LinkedIn</a>{{ end }}
+        {{ with $ci.github }}<a class="btn btn--ghost" href="https://github.com/{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "github" }} GitHub</a>{{ end }}
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© {{ now.Year }} {{ $data.author.name }} · {{ i18n "built_with" }}</p>
+      <p class="small muted">Icons: <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener">Font Awesome Free</a> (CC BY 4.0){{ with site.Params.gitRepo }} · <a href="{{ . }}" target="_blank" rel="noopener">Source</a>{{ end }}</p>
+    </div>
+  </div>
+  <a class="to-top btn-icon" href="#top" aria-label="{{ i18n "back_to_top" }}" title="{{ i18n "back_to_top" }}">{{ partial "icon.html" "arrow-up" }}</a>
+</footer>

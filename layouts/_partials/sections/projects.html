@@ -1,0 +1,33 @@
+{{- $s := .s -}}
+<section class="section" id="{{ $s.section.id }}">
+  <div class="container">
+    {{ partial "section-title.html" $s.section }}
+    {{- with $s.buttons }}
+    <div class="filters reveal" role="group" aria-label="Filtres">
+      {{- range $i, $b := . }}
+      <button type="button" class="chip chip--btn{{ if eq $i 0 }} is-active{{ end }}" data-filter="{{ $b.filter }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ $b.name }}</button>
+      {{- end }}
+    </div>
+    {{- end }}
+    <ul class="grid grid--projects" id="projects-grid">
+      {{- range $s.projects }}
+      {{- $link := .url | default .repo }}
+      <li class="card project reveal" data-tags="{{ delimit .tags "|" }}">
+        <div class="project__head">
+          {{ with .logo }}<span class="project__logo">{{ partial "img.html" (dict "src" . "width" 128 "alt" "") }}</span>{{ end }}
+          <div>
+            <h3>{{ with $link }}<a class="stretched" href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .name }}{{ with $link }}</a>{{ end }}</h3>
+            <p class="muted small">{{ .role }}{{ with .timeline }} · {{ . }}{{ end }}</p>
+          </div>
+        </div>
+        <p>{{ .summary | safeHTML }}</p>
+        <ul class="chips chips--soft small">{{ range .tags }}<li class="chip">{{ . }}</li>{{ end }}</ul>
+        <div class="project__links">
+          {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "external" }} {{ i18n "see_project" }}</a>{{ end }}
+          {{ with .repo }}<a href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" (cond (strings.Contains . "gitlab") "gitlab" "github") }} {{ i18n "source" }}</a>{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

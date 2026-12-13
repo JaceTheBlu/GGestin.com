@@ -1,0 +1,10 @@
+.git
+.github
+.devcontainer
+public
+resources
+node_modules
+.hugo_build.lock
+*.md
+Dockerfile
+.dockerignore

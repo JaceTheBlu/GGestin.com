@@ -1,0 +1,17 @@
+{{- $s := .s -}}
+<section class="section" id="{{ $s.section.id }}">
+  <div class="container">
+    {{ partial "section-title.html" $s.section }}
+    <ul class="grid grid--skills">
+      {{- range $s.skills }}
+      <li class="card skill reveal">
+        <div class="skill__head">
+          <span class="skill__logo">{{ partial "img.html" (dict "src" .logo "width" 96 "alt" "") }}</span>
+          <h3>{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .name }}{{ with .url }}</a>{{ end }}</h3>
+        </div>
+        <p>{{ .summary | safeHTML }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

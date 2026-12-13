@@ -1,0 +1,8 @@
+{{- /* Icône SVG inline. Accepte "github", "fab fa-github", "fa-graduation-cap"... */ -}}
+{{- $parts := split (strings.TrimSpace .) " " -}}
+{{- $name := index $parts (sub (len $parts) 1) | strings.TrimPrefix "fa-" -}}
+{{- $alias := dict "university" "building-columns" "external" "arrow-up-right-from-square" "itchio" "itch-io" -}}
+{{- with index $alias $name }}{{ $name = . }}{{ end -}}
+{{- with resources.Get (printf "icons/%s.svg" $name) -}}
+{{- .Content | replaceRE `<!--.*?-->` "" | replaceRE `<svg ` `<svg class="icon" aria-hidden="true" focusable="false" ` | safeHTML -}}
+{{- end -}}

@@ -87,8 +87,8 @@ projects:
   role: Owner/Developer
   timeline: "June 2022 - Present"
   url: "https://ggestin.com/?ref=recursive"
-  summary: Development and Updating of this portfolio using HUGO.
-  tags: ["Hobby", "Web"]
+  summary: This very portfolio, rebuilt in 2026 with a custom Hugo theme (no framework, no tracker cookies) and self-hosted on my VPS with Coolify.
+  tags: ["Hobby", "Web", "Hugo", "Docker"]
 
 - name: C Threads
   logo: /images/sections/projects/gitlab.png

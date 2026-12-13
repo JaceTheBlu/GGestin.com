@@ -1,0 +1,29 @@
+{{- $data := index hugo.Data site.Language.Lang -}}
+{{- $sections := slice -}}
+{{- range $k, $s := $data.sections }}{{ if and $s.section.enable $s.section.showOnNavbar }}{{ $sections = $sections | append $s.section }}{{ end }}{{ end -}}
+<header class="nav" id="nav">
+  <div class="nav__inner container">
+    <a class="nav__brand" href="{{ site.Home.RelPermalink }}#top" aria-label="{{ $data.author.name }}">
+      {{ partial "img.html" (dict "src" site.Params.logo "width" 64 "alt" "" "class" "nav__logo" "loading" "eager") }}
+      <span>{{ $data.author.name }}</span>
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="{{ i18n "menu" }}">
+      {{- range sort $sections "weight" }}
+      <a href="#{{ .id }}" data-spy="{{ .id }}">{{ .name }}</a>
+      {{- end }}
+    </nav>
+    <div class="nav__actions">
+      {{- range .Translations }}
+      <a class="btn-icon lang" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}" title="{{ .Language.Label }}">{{ upper .Language.Lang }}</a>
+      {{- end }}
+      <button class="btn-icon" id="theme-toggle" type="button" aria-label="{{ i18n "toggle_theme" }}" title="{{ i18n "toggle_theme" }}">
+        <span class="when-dark">{{ partial "icon.html" "sun" }}</span>
+        <span class="when-light">{{ partial "icon.html" "moon" }}</span>
+      </button>
+      <button class="btn-icon nav__burger" id="nav-burger" type="button" aria-label="{{ i18n "open_menu" }}" aria-expanded="false" aria-controls="nav-links">
+        <span class="when-closed">{{ partial "icon.html" "bars" }}</span>
+        <span class="when-open">{{ partial "icon.html" "xmark" }}</span>
+      </button>
+    </div>
+  </div>
+</header>

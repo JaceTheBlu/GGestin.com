@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{- $data := index hugo.Data site.Language.Lang -}}
+{{ partial "hero.html" (dict "data" $data "page" .) }}
+{{- $list := slice -}}
+{{- range $k, $s := $data.sections }}{{ if $s.section.enable }}{{ $list = $list | append (dict "weight" $s.section.weight "id" $s.section.id "s" $s) }}{{ end }}{{ end -}}
+{{- range sort $list "weight" }}
+  {{- $tpl := printf "sections/%s.html" .id -}}
+  {{- if templates.Exists (printf "_partials/%s" $tpl) }}
+  {{ partial $tpl (dict "s" .s "data" $data) }}
+  {{- end }}
+{{- end }}
+{{ end }}

@@ -17,7 +17,7 @@ company:
 # a summary about you
 summary: "Je suis un jeune développeur créatif toujours à la recherche d'opportunités et de défis où je peux travailler.
 Pendant mon temps libre, j'aime tester des choses que je n'ai jamais faites auparavant, comme de nouvelles randonnées ou le développement de jeux vidéo.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;J'ai beaucoup appris en élargissant mes horizons et en ne me focalisant jamais sur une seule chose.
+J'ai beaucoup appris en élargissant mes horizons et en ne me focalisant jamais sur une seule chose.
 Dans ma vie professionnelle, j'ai principalement travaillé avec une équipe Agile, et j'aime vraiment travailler de cette façon, mais je pense que je peux gérer les choses par moi-même.<br>
 <h5><b>Je suis sûr qu'ensemble, nous pouvons faire beaucoup de choses !</b></h5>"
 # your social links
@@ -25,7 +25,7 @@ Dans ma vie professionnelle, j'ai principalement travaillé avec une équipe Agi
 socialLinks:
 - name: Email
   icon: "fas fa-envelope"
-  url: "contact@ggestin.com"
+  url: "mailto:contact@ggestin.com"
 
 - name: GitHub
   icon: "fab fa-github"
@@ -90,7 +90,7 @@ badges:
 - type: certification
   name: Unity Essentials Pathway
   url: "https://www.credly.com/badges/94e2d9f8-a5bb-4fb8-923c-167af393ec62/public_url"
-  badge: "https://images.credly.com/size/680x680/images/2ebece18-451f-4f69-868a-9b5edac57567/image.png"
+  badge: "https://images.credly.com/images/99f74b86-46d7-429d-9d43-2ed446b35af9/blob"
 
 - type: certification
   name: Introduction to Cybersecurity

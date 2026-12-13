@@ -1,0 +1,35 @@
+{{- $s := .s -}}
+<section class="section" id="{{ $s.section.id }}">
+  <div class="container">
+    {{ partial "section-title.html" $s.section }}
+    <ol class="timeline">
+      {{- range $s.degrees }}
+      <li class="timeline__item reveal">
+        <span class="timeline__dot" aria-hidden="true">{{ partial "icon.html" (.icon | default "graduation-cap") }}</span>
+        <article class="card">
+          <p class="timeline__date">{{ partial "icon.html" "calendar" }} {{ .timeframe }}</p>
+          <h3 class="timeline__title">{{ .name }}</h3>
+          {{ with .institution }}<p class="timeline__org">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .name }}{{ with .url }}</a>{{ end }}</p>{{ end }}
+          {{- with .takenCourses }}
+          {{- $after := .collapseAfter | default 99 }}
+          <p class="card__label">{{ i18n "courses" }}</p>
+          <ul class="chips">
+            {{- range first $after .courses }}<li class="chip">{{ .name }}</li>{{ end }}
+          </ul>
+          {{- if gt (len .courses) $after }}
+          <details class="more">
+            <summary><span class="when-closed">{{ i18n "show_more" }} (+{{ sub (len .courses) $after }})</span><span class="when-open">{{ i18n "show_less" }}</span></summary>
+            <ul class="chips">{{ range after $after .courses }}<li class="chip">{{ .name }}</li>{{ end }}</ul>
+          </details>
+          {{- end }}
+          {{- end }}
+          {{- with .extracurricularActivities }}
+          <p class="card__label">{{ i18n "activities" }}</p>
+          <ul class="chips chips--soft">{{ range . }}<li class="chip">{{ . }}</li>{{ end }}</ul>
+          {{- end }}
+        </article>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>

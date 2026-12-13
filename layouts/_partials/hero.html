@@ -1,0 +1,35 @@
+{{- $a := .data.author -}}
+{{- $about := .data.sections.about -}}
+{{- $roles := $a.summary | uniq -}}
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <div class="hero__photo reveal">
+      {{ partial "img.html" (dict "src" $a.image "width" 420 "alt" $a.name "loading" "eager") }}
+    </div>
+    <div class="hero__text">
+      <p class="eyebrow reveal">{{ $a.greeting | default "Hello, I am" }}</p>
+      <h1 class="hero__name reveal">{{ $a.name }}</h1>
+      <p class="hero__role reveal" aria-live="polite">
+        <span class="typed" data-words="{{ $roles | jsonify }}">{{ index $roles 0 }}</span><span class="caret" aria-hidden="true"></span>
+      </p>
+      {{- with $about.designation }}
+      <p class="hero__tagline reveal">{{ . }}{{ with $about.company }} · <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}</p>
+      {{- end }}
+      <div class="hero__cta reveal">
+        {{- range $about.resourceLinks }}
+        <a class="btn btn--primary" href="{{ absURL .url }}" target="_blank" rel="noopener">{{ partial "icon.html" "file-arrow-down" }} {{ .title }}</a>
+        {{- end }}
+        <a class="btn btn--ghost" href="#contact">{{ partial "icon.html" "envelope" }} {{ i18n "contact_me" }}</a>
+      </div>
+      <ul class="socials reveal">
+        {{- range $about.socialLinks }}
+        {{- $url := .url }}{{ if and (strings.Contains $url "@") (not (hasPrefix $url "mailto:")) }}{{ $url = printf "mailto:%s" $url }}{{ end }}
+        <li><a href="{{ $url }}" {{ if hasPrefix $url "http" }}target="_blank" rel="noopener me"{{ end }} aria-label="{{ .name }}" title="{{ .name }}">{{ partial "icon.html" .icon }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+  <a class="hero__scroll" href="#about" aria-label="Scroll">{{ partial "icon.html" "chevron-down" }}</a>
+</section>

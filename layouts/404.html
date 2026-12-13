@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="hero hero--small">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__content center">
+    <p class="eyebrow">404</p>
+    <h1 class="hero__name">{{ i18n "not_found" }}</h1>
+    <p><a class="btn btn--primary" href="{{ site.Home.RelPermalink }}">{{ i18n "go_home" }}</a></p>
+  </div>
+</section>
+{{ end }}

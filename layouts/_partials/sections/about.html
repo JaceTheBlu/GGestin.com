@@ -1,0 +1,42 @@
+{{- $s := .s -}}
+{{- $colors := dict "orange" "#f59e0b" "yellow" "#facc15" "blue" "var(--accent)" "red" "#ef4444" "green" "#22c55e" -}}
+<section class="section" id="{{ $s.section.id }}">
+  <div class="container">
+    {{ partial "section-title.html" $s.section }}
+    <div class="about">
+      <div class="about__text card reveal">
+        {{- with $s.designation }}<p class="about__designation">{{ . }}{{ with $s.company }} <a class="pill pill--accent" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}</p>{{ end }}
+        <div class="prose">{{ $s.summary | safeHTML }}</div>
+      </div>
+      <div class="about__side">
+        {{- $levels := where $s.badges "type" "soft-skill-indicator" }}
+        {{- with $levels }}
+        <div class="card reveal">
+          <h3 class="card__label">{{ i18n "skills_levels" }}</h3>
+          <ul class="meters">
+            {{- range . }}
+            <li class="meter" style="--p: {{ .percentage }}%; --c: {{ index $colors .color | default .color }}">
+              <span class="meter__name">{{ .name }}</span><span class="meter__val">{{ .percentage }}%</span>
+              <span class="meter__bar" role="progressbar" aria-label="{{ .name }}" aria-valuenow="{{ .percentage }}" aria-valuemin="0" aria-valuemax="100"><span></span></span>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
+        {{- with where $s.badges "type" "certification" }}
+        <div class="card reveal">
+          <h3 class="card__label">{{ i18n "certifications" }}</h3>
+          <ul class="certs">
+            {{- range . }}
+            <li><a href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}">
+              <img src="{{ .badge }}" alt="" width="64" height="64" loading="lazy" decoding="async">
+              <span>{{ .name }}</span>
+            </a></li>
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

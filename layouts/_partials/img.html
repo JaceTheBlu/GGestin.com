@@ -1,0 +1,14 @@
+{{- /* Image optimisée (WebP + dimensions). dict: src, width, alt, class, loading */ -}}
+{{- $src := strings.TrimPrefix "/" .src -}}
+{{- $res := resources.Get $src -}}
+{{- if $res -}}
+  {{- $img := $res -}}
+  {{- $raster := in (slice "png" "jpeg" "webp" "gif") $res.MediaType.SubType -}}
+  {{- if $raster -}}
+    {{- $w := .width | default 400 -}}
+    {{- if gt $res.Width $w }}{{ $img = $res.Resize (printf "%dx webp q82" $w) }}{{ else }}{{ $img = $res.Process "webp q85" }}{{ end -}}
+  {{- end -}}
+  <img src="{{ $img.RelPermalink }}"{{ if $raster }} width="{{ $img.Width }}" height="{{ $img.Height }}"{{ end }} alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }} loading="{{ .loading | default "lazy" }}" decoding="async">
+{{- else -}}
+  <img src="{{ .src }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}
