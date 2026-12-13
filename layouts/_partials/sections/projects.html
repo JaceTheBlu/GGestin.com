@@ -14,7 +14,7 @@
       {{- $link := .url | default .repo }}
       <li class="card project reveal" data-tags="{{ delimit .tags "|" }}">
         <div class="project__head">
-          {{ with .logo }}<span class="project__logo">{{ partial "img.html" (dict "src" . "width" 128 "alt" "") }}</span>{{ end }}
+          {{ with .logo }}<span class="project__logo">{{ partial "img.html" (dict "src" . "width" 128 "alt" "") }}</span>{{ else }}<span class="project__logo project__logo--icon">{{ partial "icon.html" "code" }}</span>{{ end }}
           <div>
             <h3>{{ with $link }}<a class="stretched" href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .name }}{{ with $link }}</a>{{ end }}</h3>
             <p class="muted small">{{ .role }}{{ with .timeline }} · {{ . }}{{ end }}</p>

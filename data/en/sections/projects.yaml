@@ -18,11 +18,55 @@ buttons:
   filter: "Hobby"
 - name: Web
   filter: "Web"
+- name: Extensions
+  filter: "Extension"
 - name: Game Development
   filter: "Game Development"
 
 # your projects
 projects:
+- name: DiscordClassic
+  role: Owner/Developer
+  timeline: "October 2026"
+  repo: "https://github.com/JaceTheBlu/DiscordClassic"
+  summary: A Vencord plugin to get the old, quieter Discord back, hiding Nitro upsells, the Shop, Quests and paid cosmetics. One switch per feature, applied live.
+  tags: ["Hobby", "Plugin", "TypeScript"]
+
+- name: Le Village Maudit
+  logo: /images/sections/projects/village-maudit.png
+  role: Owner/Developer
+  timeline: "August 2026"
+  url: "https://jacetheblu.github.io/village-maudit/"
+  repo: "https://github.com/JaceTheBlu/village-maudit"
+  summary: Card dealer for Werewolf-style games (vampire theme). The game master creates a room, players join with a code and see their role on their phone. Real-time peer-to-peer WebRTC, no backend.
+  tags: ["Hobby", "Web", "React", "WebRTC"]
+
+- name: RPGG
+  role: Owner/Developer
+  timeline: "August 2026"
+  url: "https://jacetheblu.github.io/RPGG/"
+  repo: "https://github.com/JaceTheBlu/RPGG"
+  summary: A fully static "CRM" to run my tabletop RPG campaigns. Markdown editor with live preview that publishes pages through the GitHub API, using the repo as the database.
+  tags: ["Hobby", "Web", "JavaScript"]
+
+- name: HLTB Search
+  logo: /images/sections/projects/hltb-search.png
+  role: Owner/Developer
+  timeline: "March 2025"
+  url: "https://addons.mozilla.org/en-US/firefox/addon/how-long-to-beat-search/"
+  repo: "https://github.com/JaceTheBlu/HLTB-Search"
+  summary: Firefox extension to look up game completion times on How Long to Beat straight from the address bar ("@hltb game name").
+  tags: ["Hobby", "Extension", "JavaScript"]
+
+- name: Highlight to Link
+  logo: /images/sections/projects/highlight-to-link.png
+  role: Owner/Developer
+  timeline: "October 2024"
+  url: "https://addons.mozilla.org/en-US/firefox/addon/highlight-to-link/"
+  repo: "https://github.com/JaceTheBlu/Highlight-to-Link"
+  summary: Firefox extension that creates a direct link to any highlighted text on a page (text fragments), with a UI that adapts to the page's language.
+  tags: ["Hobby", "Extension", "JavaScript"]
+
 - name: PexCode.org Website
   logo: /images/sections/projects/pexcode.jpg
   role: Owner/Developer
@@ -35,11 +79,18 @@ projects:
 - name: GGenerator
   logo: /images/sections/projects/favicon.png
   role: Owner/Developer
-  timeline: "Mai 2024"
+  timeline: "May 2024"
   repo: "https://github.com/JaceTheBlu/GGenerator" 
   url: "https://ggenerator-beta.vercel.app/" # If your project is not a public repo but it has a website or any external details url then provide it here. don't provide "repo" and "url" simultaneously.
   summary: A fancy multi-purpose generator for (theoretically) every cases where you need random things 🎲 
   tags: ["Hobby", "Web", "Svelte", "TailwindCSS"]
+
+- name: BreizhUp
+  role: Owner/Developer
+  timeline: "November 2023"
+  repo: "https://github.com/JaceTheBlu/BreizhUp"
+  summary: A mod for PlateUp! that adds Breton recipes. Savor the taste of Brittany!
+  tags: ["Hobby", "Game Development", "Mod", "C#"]
 
 - name: RicettAR
   logo: /images/sections/projects/RicettAR.png

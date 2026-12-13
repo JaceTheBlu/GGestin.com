@@ -336,6 +336,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; padding: 8px;
   border-radius: 14px; background: #fff; border: 1px solid var(--border);
 }
+.project__logo--icon { background: linear-gradient(135deg, var(--accent), var(--accent-strong)); border-color: transparent; color: #fff; }
+.project__logo--icon .icon { width: 24px; height: 24px; }
 .skill__logo img, .project__logo img { width: 100%; height: 100%; object-fit: contain; }
 .skill p { color: var(--muted); margin: 0; font-size: .96rem; }
 
